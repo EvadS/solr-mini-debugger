@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<config xmlns:xi="http://www.w3.org/2001/XInclude">
+	<luceneMatchVersion>7.1.0</luceneMatchVersion>
+    <lib dir="/target" regex=".*\.jar" />
+    <dataDir>${solr.data.dir:/var/data/solr/}/${solr.core.name}/data</dataDir>
+	<schemaFactory class="ClassicIndexSchemaFactory" />
+	<indexConfig>
+		<lockType>${solr.lock.type:native}</lockType>
+	</indexConfig>
+
+	<requestDispatcher handleSelect="true">
+		<requestParsers 
+			enableRemoteStreaming="true" 
+			multipartUploadLimitInKB="2048000" 
+			formdataUploadLimitInKB="2048" />
+		<httpCaching never304="true" />
+	</requestDispatcher>
+
+	<requestHandler name="/search" class="solr.SearchHandler" default="true"/>
+	<admin>
+		<defaultQuery>Gazza</defaultQuery>
+	</admin>
+</config>
